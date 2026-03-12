@@ -17,13 +17,8 @@ db.connect((err) => {
     console.log("Conectado a la DB Store Peru...")
 })
 
-app.get('/productos',(req, res) => {
-    const sql = "SELECT * FROM productos LIMIT 10"
-    db.query(sql, (err, results) => {
-        if(err)return res.status(500).send({message : 'Error acceso a datos'})
-        res.json(results)
-    })
-})
+const PORT = 4000
+
 
 app.post('/productos',(req, res) => {
     const {id_marca, descripcion, precio, stock, garantia} = req.body
@@ -46,6 +41,17 @@ app.post('/productos',(req, res) => {
         })
     })
 })
+
+
+app.get('/productos',(req, res) => {
+    const sql = "SELECT * FROM productos LIMIT 10"
+    db.query(sql, (err, results) => {
+        if(err)return res.status(500).send({message : 'Error acceso a datos'})
+        res.json(results)
+    })
+})
+
+
 
 app.put('/productos/:id',(req, res) => {
     const {id} = req.params
@@ -95,7 +101,6 @@ app.delete('/productos/:id',(req, res) => {
     })
 })
 
-const PORT = 3000
 app.listen(PORT, () => {
-    console.log("Servidor iniciado correctamente en http://localhost:3000")
+    console.log("Servidor iniciado correctamente en http://localhost:4000")
 })

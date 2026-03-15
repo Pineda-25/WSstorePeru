@@ -44,9 +44,25 @@ app.post('/productos',(req, res) => {
 
 
 app.get('/productos',(req, res) => {
-    const sql = "SELECT * FROM productos LIMIT 10"
+    // un cambio quitare en select y usare el INNNER JOIN (pa unir tablas)
+    //ya que en cuando quiero mostrar la lista no quiero ver el id sino la marca en realidad
+    const sql = `
+        SELECT p.id, p.descripcion, p.precio, p.stock, p.garantia, m.marca 
+        FROM productos p
+        INNER JOIN marcas m ON p.id_marca = m.id
+        ORDER BY p.id DESC
+    `
     db.query(sql, (err, results) => {
         if(err)return res.status(500).send({message : 'Error acceso a datos'})
+        res.json(results)
+    })
+})
+
+app.get('/marcas',(req, res) => {
+    // una nueva ruta para mostrar la marca y no id 
+    const sql = "SELECT * FROM marcas"
+    db.query(sql, (err, results) => {
+        if(err)return res.status(500).send({message : 'Error al cargar marcas'})
         res.json(results)
     })
 })
